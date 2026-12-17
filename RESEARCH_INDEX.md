@@ -7,6 +7,12 @@ preserved evidence, not instructions to relaunch a campaign.
 
 ## Current results
 
+- **Negative temperature, all D, phases beyond the line (17 December 2026, from Amey):**
+  [handoff](experiments/2026-12-17-xy-negative-temperature-handoff/README.md).
+  Independent small-box runs with a separate plain Metropolis code, D = 2 to 6,
+  measuring the uniform and staggered magnetizations and the staggered second
+  harmonic. Produced by AI agents and not checked line by line by a human.
+  Its D = 3 line agrees with the brackets of the 17 October continuation below.
 - **3D negative-kappa continuation:**
   [reviewed delivery pointer](experiments/2026-10-17-xy-3d-negative-kappa/latest-exploratory-negative-kappa-delivery.json),
   [report](experiments/2026-10-17-xy-3d-negative-kappa/exploratory-negative-kappa-transition-report.txt),

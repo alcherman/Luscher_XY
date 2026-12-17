@@ -1,0 +1,444 @@
+\documentclass[12pt]{article} 
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{array}
+%\usepackage{biblatex} DO NOT USE!!
+\usepackage[nosort]{cite}
+\usepackage{caption}
+    \captionsetup[figure]{name={Figure}}
+    \captionsetup{font={sf}}
+\usepackage{color}
+\usepackage{dsfont}
+\usepackage{float}      % DO NOT USE TOGETHER WITH FLOATROW
+\usepackage{framed}
+\usepackage{graphicx}
+\usepackage{indentfirst}
+\usepackage{mathrsfs}
+\usepackage{multirow}
+\usepackage{setspace}
+\usepackage{subdepth}
+% \usepackage{subfig} % DP MPT ISE
+\usepackage{titlesec}
+\usepackage[dotinlabels]{titletoc}
+\usepackage{wrapfig}
+%%%%% AMEY's packages %%%%  USE AS FEW AS POSSIBLE
+%\usepackage{floatrow} % DO NOT USE TOGETHER WITH FLOAT
+\usepackage{url}
+\usepackage{slashed}
+\usepackage{authblk}
+%\usepackage{wasysym}
+\usepackage{tikz}
+\usepackage{diagbox}
+\usepackage[hyphens]{xurl}
+%\usepackage[T1]{fontenc}  DO NOT USE MESSES UP TITLE FONT
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage{import}
+\usepackage{mathtools}
+\usepackage{parskip}
+\usepackage{subcaption}
+\usepackage{chngcntr}
+\usepackage[section]{placeins}
+\usepackage{multicol}
+%%%%%%%
+
+
+\usepackage{hyperref}
+\hypersetup{colorlinks=true}
+\hypersetup{linkcolor=black}
+\hypersetup{citecolor=red}
+\hypersetup{urlcolor=blue}
+
+
+\numberwithin{equation}{section}
+
+
+%% Show equation labels
+
+%\usepackage{showlabels}
+
+
+% AMEY MACROS
+
+\newcommand{\alf}{{\alpha\Dot{\alpha}}}
+\newcommand{\bu}{\bar{D}^{\Dot{\alpha}}}
+\newcommand{\bd}{\bar{D}_{\Dot{\alpha}}}
+\newcommand{\fla}{{\Dot{\alpha}\alpha}}
+\newcommand{\amey}[1]{{\color{red}{AG: #1}}}
+\newcommand\TD[1]{{\color{blue}  [TD: #1]}}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% Thomas Macros %%%%%%%%%%%%%%%%
+
+% CUSTOM SPACINGS
+
+\usepackage[left=2.5cm,right=2.5cm,top=2.5cm,bottom=3cm]{geometry}
+\linespread{1.25} 
+\setlength{\parindent}{0.8cm}
+\setlength{\skip\footins}{0.5cm} 
+\setlength{\footnotesep}{0.4cm}
+
+
+% fixme macro
+
+\newcommand{\fixme}[1]{{\bf {\color{red}[TD: #1]}}}
+
+% tilde, hat, bar, ...
+
+\def\tilde{\widetilde}
+\def\t{\tilde}
+\def\hat{\widehat}
+\def\h{\hat}
+\def\bar{\overline}
+\def\b{\bar}
+
+
+% basic math
+
+\def\half{{1 \over 2}}
+\def\d{\partial}
+\def\grad{\nabla}
+\def\ep{\varepsilon}
+\def\1{{\mathds 1}}
+\def\Arg{\mathop{\text{Arg}}}
+\def\Re{\mathop{\rm Re}}
+\def\Im{\mathop{\rm Im}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{\mathrm{Tr}}
+
+% spinor indices
+
+\def\alphadot{{\dot\alpha}}
+\def\betadot{{\dot\beta}}
+\def\gammadot{{\dot\gamma}}
+\def\deltadot{{\dot\delta}}
+
+% double stroke symbols
+
+\newcommand{\N}{{\mathbb N}}
+\newcommand{\Z}{{\mathbb Z}}
+\newcommand{\C}{{\mathbb C}}
+\newcommand{\R}{{\mathbb R}}
+\def\P{\hbox{$\mathbb P$}}
+
+% capital scr and cal letters
+
+\def\SA{{\mathscr A}}
+\def\SF{{\mathscr F}}
+\def\SL{{\mathscr L}}
+\def\SP{{\mathscr P}}
+
+\def\CA{{\mathcal A}}
+\def\CB{{\mathcal B}}
+\def\CC{{\mathcal C}}
+\def\CD{{\mathcal D}}
+\def\CE{{\mathcal E}}
+\def\CF{{\mathcal F}}
+\def\CG{{\mathcal G}}
+\def\CH{{\mathcal H}}
+\def\CI{{\mathcal I}}
+\def\CJ{{\mathcal J}}
+\def\CK{{\mathcal K}}
+\def\CL{{\mathcal L}}
+\def\CM{{\mathcal M}}
+\def\CN{{\mathcal N}}
+\def\CO{{\mathcal O}}
+\def\CP{{\mathcal P}}
+\def\CQ{{\mathcal Q}}
+\def\CR{{\mathcal R}}
+\def\CS{{\mathcal S}}
+\def\CT{{\mathcal T}}
+\def\CU{{\mathcal U}}
+\def\CV{{\mathcal V}}
+\def\CW{{\mathcal W}}
+\def\CX{{\mathcal X}}
+\def\CY{{\mathcal Y}}
+\def\CZ{{\mathcal Z}}
+
+\def\sfT{{\mathsf T}}
+\def\sfD{{\mathsf D}}
+\def\sfC{{\mathsf C}} 
+\def\sfP{{\mathsf P}}
+\def\sfR{{\mathsf R}}
+\def\CPT{{\sfC\sfP\sfT}}
+
+
+% Title font (scaled cmr10)
+\DeclareFontShape{OT1}{cmr}{mx}{n}%
+    {<->cmr10}{}
+\newcommand{\mytitlefont}{\fontseries{mx}\selectfont}
+% Command for use with math in title $\titlemath{...}$
+\DeclareMathAlphabet{\titlemath}{OT1}{cmr}{mx}{n}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% DOCUMENT %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usetikzlibrary{arrows.meta}
+\newcommand{\eps}{\epsilon}
+\newcommand{\av}[1]{\langle #1 \rangle}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+~\\[20pt]
+{\fontsize{26pt}{0pt} \mytitlefont The Constrained XY Model \\[10pt] at Negative Temperature}
+\vskip25pt
+Working note for A.~Cherman and A.~P.~Gaikwad
+\vskip10pt
+{\it Prepared by a council of AI agents (Claude, Astra, Sol); not checked by a human}
+\bigskip
+\end{center}
+\bigskip
+\noindent ABSTRACT. We consider the classical XY model on a hypercubic lattice in~$D$ dimensions with the rule that neighboring spins differ by an angle smaller than~$\eps$, at negative inverse temperature~$\beta$. The energy is bounded, so the model is well defined for all~$\beta < 0$, where the energy favors the largest allowed angle and opposes the entropic preference for alignment. We show that as~$\beta \to -\infty$ the model becomes a model of integer heights with unit steps, with a non-uniform weight that we give explicitly. For~$\eps \leq \pi/2$ there are no vortices at any~$\beta$, and we argue that the boundary of the ordered phase never lies below~$\eps = \pi/2$. Near~$\eps = \pi/2$ the natural variable is~$s = |\beta|(\eps - \pi/2)$. In~$D \geq 3$ small simulations and a large-$D$ calculation indicate that the magnetization is lost in a window~$s_1 < s < s_2$, with~$s_2 \simeq 3/2D$, in which a staggered order of~$e^{2i\varphi}$ is perfect. If this window survives in large boxes, the magnetized phase reaches~$\eps = \pi/2$ only as~$\beta \to -\infty$. In~$D = 2$ a heuristic argument favors contact with~$\eps = \pi/2$ at a finite~$\beta_* \approx -0.6$. Both statements are conjectures. We state the status of every claim and list what remains open.
+\vfill
+\begin{flushleft}
+December 2026
+\end{flushleft}
+\end{titlepage}
+
+\tableofcontents
+\bigskip
+
+\section{Introduction}\label{sec:intro}
+
+In this note we consider the model of~\cite{letter}. On every site~$i$ of a hypercubic lattice in~$D$ dimensions there is a planar spin of unit length with angle~$\varphi_i$. The energy and the weight of a configuration are
+\begin{equation}\label{eq:H}
+    H = \sum_{\langle ij \rangle} \big[1 - \cos(\varphi_i - \varphi_j)\big]~, \qquad \text{weight} = e^{-\beta H}~,
+\end{equation}
+where the sum runs over nearest neighbors. In addition, the angle~$\theta_{ij} \in (-\pi,\pi]$ by which spin~$j$ is rotated relative to spin~$i$ must satisfy
+\begin{equation}\label{eq:rule}
+    |\theta_{ij}| < \eps \quad \text{on every bond}~, \qquad 0 < \eps \leq \pi~,
+\end{equation}
+and configurations that violate~\eqref{eq:rule} have weight zero. In~\cite{letter} this model was studied for~$\beta \geq 0$. Here we take~$\beta < 0$.
+
+Let us first fix the language, since negative temperature invites confusion. We use~$\beta$ throughout and never~$T = 1/\beta$. The points~$T = +\infty$ and~$T = -\infty$ are the same point~$\beta = 0$, and nothing distinguishes it: in a finite box the weights~\eqref{eq:H} are analytic in~$\beta$, and the phases found in~\cite{letter} at~$\beta = 0$ continue to small negative~$\beta$, with phase boundaries that cross~$\beta = 0$ at~$\eps_c(D)$. The opposite extreme is~$\beta \to -\infty$, where the system occupies its allowed states of highest energy. Negative~$\beta$ makes sense here because the energy per bond is bounded above by~$1 - \cos\eps$.
+
+Let us sketch a simple picture of what changes. For~$\beta > 0$ the energy and the counting of configurations both favor aligned neighbors. For~$\beta < 0$ the weight~$e^{|\beta|(1-\cos\theta)}$ favors the largest angle that the rule permits, and the two effects compete. The following assumptions and conventions are used throughout:
+\begin{itemize}
+\item We write~$B = -\beta > 0$,~$\delta = \eps - \pi/2$, and~$s = B\delta$.
+\item The lattice is bipartite, and we call its two sublattices even and odd. Besides the magnetization~$m = N^{-1}\sum_j e^{i\varphi_j}$, with~$N$ the number of sites, we use the staggered magnetization~$m_s$, in which odd sites enter with a minus sign, the magnetizations~$m_e$ and~$m_o$ of the two sublattices, the difference~$A = |m_e|^2 - |m_o|^2$, and
+\begin{equation}\label{eq:Qs}
+    Q_s = \frac{1}{N} \sum_j (-1)^j\, e^{2 i \varphi_j}~,
+\end{equation}
+where~$(-1)^j$ is~$+1$ on even and~$-1$ on odd sites.
+\item Every statement below carries one of four labels: \emph{exact}, \emph{controlled} (an expansion with a stated small parameter), \emph{numerical} (small simulations by the council, without error analysis), or \emph{heuristic}.
+\end{itemize}
+
+Our main findings are the following.
+\begin{itemize}
+\item[(i)] (Exact.) As~$B \to \infty$ with~$\eps < \pi$ and the lattice fixed, the spins are~$\varphi_i = \eps h_i$ with integer heights~$h_i$ that differ by~$\pm 1$ between neighbors. There are no vortices, also for~$\eps > \pi/2$. The heights have the non-uniform weight~\eqref{eq:W}.
+\item[(ii)] (Exact:) for~$\eps \leq \pi/2$ there are no vortices at any~$\beta$. (Heuristic:) the model is therefore ordered there for every~$\beta$, and the boundary of the ordered phase never lies below~$\eps = \pi/2$.
+\item[(iii)] (Numerical, in small boxes, and large-$D$.) In~$D \geq 3$ the data suggest that the magnetization vanishes in a window~$s_1 < s < s_2$ above~$\eps = \pi/2$, where instead~$|Q_s| \simeq 1$. We conjecture that the magnetized phase reaches~$\eps = \pi/2$ only as~$\beta \to -\infty$,
+\begin{equation}\label{eq:law}
+    \eps_c(\beta) - \frac{\pi}{2} \simeq \frac{s_1(D)}{|\beta|}~, \qquad \beta \to -\infty~, \quad D \geq 3~,
+\end{equation}
+with~$s_1 \simeq 0.12$ in~$D = 3$.
+\item[(iv)] (Conjecture.) In~$D = 2$ the line of transitions reaches~$\eps = \pi/2$ at a finite~$\beta_* \approx -0.6$.
+\item[(v)] (Numerical, in small boxes, and large-$D$.) Inside the magnetized phase the two sublattices become inequivalent,~$A \neq 0$, beyond a line~$\beta_I(\eps)$ with~$|\beta_I|\,\eps^2 \approx 1.7$ in~$D = 3$.
+\end{itemize}
+In section~\ref{sec:limit} we derive the model at~$\beta = -\infty$. In section~\ref{sec:half} we analyze the neighborhood of~$\eps = \pi/2$. In section~\ref{sec:phases} we describe the phases for~$\beta < 0$ and what is known about each. In section~\ref{sec:larged} we give the large-$D$ results. In section~\ref{sec:d2} we discuss~$D = 2$. Section~\ref{sec:open} lists open questions and proposes the next steps.
+
+\section{The model at~$\beta = -\infty$}\label{sec:limit}
+
+In this section we take~$B \to \infty$ with~$\eps$ and a finite lattice held fixed, and only afterwards consider large lattices.
+
+The energy~\eqref{eq:H} is largest when every bond has~$|\theta_{ij}| = \eps$. This value can be approached on all bonds at once, for example by placing all even spins at angle~$0$ and all odd spins at an angle just below~$\eps$. As~$B \to \infty$ every bond therefore approaches~$\theta_{ij} = \sigma_{ij}\,\eps$ with a sign~$\sigma_{ij} = \pm 1$. Around an elementary square the four angles must add up to~$2\pi q$ with integer~$q$, so that
+\begin{equation}\label{eq:square}
+    \eps\,(\sigma_{12} + \sigma_{23} + \sigma_{34} + \sigma_{41}) = 2\pi q~.
+\end{equation}
+The sum of the signs is~$0$,~$\pm 2$ or~$\pm 4$. For~$0 < \eps < \pi$ and~$\eps \neq \pi/2$ the only solution is that the sum vanishes and~$q = 0$. Several comments are in order:
+\begin{itemize}
+\item Every square has two positive and two negative bonds. On a simply connected lattice the signs are then differences,~$\sigma_{ij} = h_j - h_i$, of integer heights~$h_i$, and~$\varphi_i = \varphi_0 + \eps h_i$. On a periodic lattice the heights may in addition increase by~$p$ around the box, with~$\eps p$ a multiple of~$2\pi$. Such heights are known as graph homomorphisms from the lattice to the integers. In~$D = 2$ they are the configurations of square ice (the six-vertex model).
+\item There are no vortices in the limit, also for~$\pi/2 < \eps < \pi$, where vortices exist at any finite~$B$.
+\item At~$\eps = \pi/2$ the equation~\eqref{eq:square} would also allow~$q = \pm 1$. However, the rule~\eqref{eq:rule} is a strict inequality, and at~$\eps = \pi/2$ no configuration at any finite~$B$ has a vortex. The limit taken at~$\eps = \pi/2$ is therefore the same height model. The joint limit~$\eps \to \pi/2$,~$B \to \infty$ depends on the path, as we discuss in section~\ref{sec:half}.
+\item At~$\eps = \pi$ the two signs describe the same spin, and the limit is the ground state of the XY antiferromagnet.
+\end{itemize}
+
+The heights are not equally likely. At large~$B$ each bond angle lies within a distance of order~$1/(B\sin\eps)$ inside~$\pm\eps$, and the room available for these small deviations depends on the height configuration. Writing~$\varphi_i = \varphi_0 + \eps h_i - u_i/(B\sin\eps)$ and expanding the energy to first order in~$u$, the relative weight of a height configuration~$h$ as~$B \to \infty$ is
+\begin{equation}\label{eq:W}
+    W(h) = \int \prod_{i \neq 0} du_i \prod_{\langle ij \rangle} e^{-|u_j - u_i|}\; \Theta\big((h_j - h_i)(u_j - u_i)\big)~, \qquad u_0 = 0~,
+\end{equation}
+where~$\Theta$ is the step function. It expresses that a bond can only deviate inwards. The weight~\eqref{eq:W} does not depend on~$\eps$. It is exact, and it was obtained independently by three members of the council in three forms that were then shown to agree.\footnote{~One equivalent form is a sum over the orderings of the~$u_i$ compatible with~$h$, each contributing the product of~$1/|\partial A_k|$, where~$A_k$ is the set of the~$k$ lowest sites and~$|\partial A_k|$ the number of bonds leaving it. A third form uses bond variables with one constraint for each independent closed cycle of the lattice, including on a torus the cycles that wind around it.} Two checks were made. On a graph of two sites joined to three, the formula gives probability~$2/11 \simeq 0.1818$ for a height difference of two, and direct integration of the model~\eqref{eq:H},~\eqref{eq:rule} at~$\eps = 1$ gives~$0.18118$,~$0.18168$,~$0.18179$ at~$\beta = -25, -100, -400$. On a periodic~$4 \times 4$ lattice the largest and smallest weights differ by the factor~$1.617$, so the effect is not small. In these small examples the weight mildly favors flat configurations.
+
+The spin correlations at~$\beta = -\infty$ are~$\av{e^{i\eps(h_i - h_j)}}$ in a model without parameters. This is the same structure as at~$\beta = 0$ and~$\eps \leq \pi/2$, where the heights are real with~$|h_i - h_j| < \eps$~\cite{letter}.
+
+\section{The neighborhood of~$\eps = \pi/2$}\label{sec:half}
+
+In this section we take~$B \to \infty$ and~$\eps \to \pi/2$ with~$s = B(\eps - \pi/2)$ held fixed.
+
+In this limit every bond angle is within a distance of order~$1/B$ of~$\pm\pi/2$. The spins point along four directions: even sites along~$\pm\hat{x}$ and odd sites along~$\pm\hat{y}$, up to a common rotation. Hence~$e^{2i\varphi_j}$ is~$+1$ on even and~$-1$ on odd sites, and
+\begin{equation}\label{eq:Qone}
+    |Q_s| = 1
+\end{equation}
+identically. This is exact in the limit, for every~$s$ and every~$D$. We refer to it as staggered nematic order: the axis of every spin is fixed, but its sign need not be.
+
+Whether the signs are ordered depends on~$s$. Writing~$\varphi_i = \tfrac{\pi}{2}c_i + u_i/B$ with~$c_i$ integer modulo~$4$, even on even sites and odd on odd sites, the weight becomes
+\begin{equation}\label{eq:slimit}
+    \prod_{\langle ij \rangle} e^{-X_{ij}}\; \Theta(X_{ij})~, \qquad X_{ij} = s - \sigma_{ij}\,(u_j - u_i)~,
+\end{equation}
+where~$\sigma_{ij} = \pm 1$ is the sense in which~$c$ steps from~$i$ to~$j$, and~$X_{ij}/B$ is the amount by which the bond angle falls short of~$\eps$. It is exact in the limit at fixed volume, after integrating over the~$u_i$ with one of them held fixed. A square is a vortex when~$c$ winds once around it, and then its four~$X$ add up to~$4s$. For a single square the weight of a vortex relative to a sign pattern without one is
+\begin{equation}\label{eq:v}
+    v(s) = \tfrac{2}{3}\,(4s)^3\, e^{-4s}~, \qquad s > 0~,
+\end{equation}
+which was checked against direct integration at~$B = 50$. and~$v = 0$ for~$s \leq 0$. It vanishes as~$s^3$ for~$s \to 0$, where a vortex has no room, and is suppressed by~$e^{-4s}$ for~$s \to \infty$, where it costs energy, and it has its maximum~$0.90$ at~$s = 3/4$. On an isolated square vortices are thus nearly free when~$s$ is of order one. On the lattice the squares share bonds and this inference is not valid by itself, which is why simulations are needed. If vortices were entirely free, the signs on all sites would be independent, with~$\av{|m|^2} = 1/N$ and one square in four a vortex. The model~\eqref{eq:slimit} can be simulated with an exact single-site update, and this was done independently by two members of the council.
+
+\begin{table}[t!]
+\centering
+\begin{tabular}{c|ccccc}
+$s$ & $\av{|m|^2}$ & $\av{|m|^4}/\av{|m|^2}^2$ & larger of $|m_e|^2, |m_o|^2$ & $\av{|A|}$ & $\rho_v$ \\
+\hline
+$-0.5$ & $0.215$ & $1.01$ & $0.77$ & $0.68$ & $0$ \\
+$0.10$ & $0.214$ & $1.01$ & $0.77$ & $0.69$ & $0.002$ \\
+$0.15$ & $0.013$ & $2.06$ & $0.044$ & $0.034$ & $0.215$ \\
+$0.30$ & $0.005$ & $2.0$ & $0.017$ & $0.013$ & $0.246$ \\
+$0.60$ & $0.026$ & $1.6$ & $0.086$ & $0.067$ & $0.207$ \\
+$0.70$ & $0.108$ & $1.07$ & $0.36$ & $0.28$ & $0.113$ \\
+$1.0$ & $0.196$ & $1.02$ & $0.68$ & $0.58$ & $0.018$ \\
+$1.5$ & $0.213$ & $1.01$ & $0.77$ & $0.68$ & $0.002$ \\
+\end{tabular}
+\caption{The model~\eqref{eq:slimit} in~$D = 3$ on a periodic box with~$L = 6$ sites per side,~$20\,000$ sweeps, with ordered and disordered starting configurations in agreement at the values of~$s$ shown. Here~$\rho_v$ is the fraction of squares that are vortices. No error analysis was made.}
+\label{tab:wedge}
+\end{table}
+
+Table~\ref{tab:wedge} shows the result in~$D = 3$. For~$s$ between about~$0.12$ and~$0.65$ the data suggest that the magnetization vanishes, with~$N\av{|m|^2}$ independent of~$L$ for~$4 \leq L \leq 10$ and vortex density close to~$1/4$. Outside this window the magnetization is present, and the two sublattices are inequivalent. The lower edge is abrupt and depends on the starting configuration, which suggests a first-order transition. The upper edge is smooth. A direct simulation of the model~\eqref{eq:H},~\eqref{eq:rule} at~$\beta = -10, -20, -40$ gives the same numbers as a function of~$s$, and an independent run by the coordinator at~$\beta = -20$,~$L = 6$ found~$\av{|m|^2} = 0.005$ and~$|Q_s|^2 = 0.9998$ at~$s = 0.3$, against~$\av{|m|^2} = 0.19$ at~$s = 1.5$ and~$0.24$ at~$s = -0.5$. These are small boxes, and we regard the window as a numerical finding.
+
+If the lower edge is at~$s_1 > 0$ also in large boxes, the boundary of the magnetized phase obeys~\eqref{eq:law} at large~$B$: it approaches~$\eps = \pi/2$ as~$\beta \to -\infty$. To exclude that it reaches~$\pi/2$ at a finite~$\beta$ one needs in addition that the magnetization survives for~$\eps$ just above~$\pi/2$ at every finite~$B$. There the vortex density vanishes as a power of~$\delta$~\cite{letter}, which makes this plausible in~$D \geq 3$, but it is not shown.
+
+\section{Phases for~$\beta < 0$}\label{sec:phases}
+
+In this section we collect the phases found for~$\beta < 0$ in~$D \geq 3$ and the evidence for each. They are summarized in Fig.~\ref{fig:diagram}.
+
+\begin{itemize}
+\item[(F)] \emph{Magnetized, sublattices equivalent:}~$m \neq 0$,~$A = 0$. This is the ordered phase of~\cite{letter}, and it continues to~$\beta < 0$.
+\item[(S)] \emph{Magnetized, sublattices inequivalent:}~$m \neq 0$,~$A \neq 0$. One sublattice is nearly frozen along a direction~$\varphi_0$, and the spins of the other are distributed between~$\varphi_0 + \eps$ and~$\varphi_0 - \eps$. In the ideal state at~$\beta = -\infty$ this gives~$|m| = (1 + \cos\eps)/2$ and~$|m_s| = (1 - \cos\eps)/2$. Translation by one site is spontaneously broken, as in antiferromagnetic Potts models. As~$\eps \to \pi$ the magnetization and~$A$ vanish and only~$m_s$ remains, which is the N\'eel state of the antiferromagnet.
+\item[(N)] \emph{Staggered nematic:}~$m = m_s = 0$,~$Q_s \neq 0$.
+\item[(P)] \emph{Disordered.}
+\end{itemize}
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[x=2.6cm,y=1cm,>=Stealth,line cap=round]
+\draw[->] (0,2.2)--(0,-5.4); \draw (0,2.2)--(3.1416,2.2)--(3.1416,-5.4);
+\draw[black!50] (0,1)--(3.1416,1);
+\node[left] at (0,1) {$\beta = 0$}; \node[left] at (0,-5.2) {$\beta \to -\infty$}; \node[left] at (0,2.1) {$\beta > 0$};
+\draw[densely dashed,black!60] (1.5708,2.2)--(1.5708,-5.4);
+\node[above] at (1.5708,2.2) {$\pi/2$}; \node[above] at (3.1416,2.2) {$\pi$}; \node[above] at (0,2.2) {$0$}; \node[above] at (2.4,2.2) {$\eps$};
+% Letter line and its continuation: F boundary
+\draw[line width=.9pt] (3.1416,1.85) .. controls (2.9,1.5) and (2.6,1.2) .. (2.51,1) .. controls (2.3,.5) and (1.75,-1.5) .. (1.6,-5.4);
+% upper edge of N
+\draw[line width=.9pt] (2.75,.55) .. controls (2.5,-.4) and (1.9,-2) .. (1.66,-5.4);
+% P pocket
+\draw[line width=.9pt,densely dotted] (2.51,1) .. controls (2.6,.8) and (2.7,.7) .. (2.75,.55) .. controls (2.95,.3) and (3.05,.2) .. (3.1416,.1);
+% beta_I line
+\draw[line width=.9pt,dash pattern=on 3pt off 2pt] (0.25,-5.4) .. controls (.5,-1.5) and (1.2,-.2) .. (1.98,.05);
+\node at (.8,1.6) {F}; \node at (1.1,.35) {F}; \node at (.95,-3.6) {S}; \node at (2.55,-3.2) {S};
+\node at (2.3,-.55) {N}; \node at (2.95,.72) {P}; \node at (2.95,1.2) {P};
+\node[font=\footnotesize,align=left,anchor=west] at (3.25,-4.9) {width of N\\ $\propto 1/|\beta|$};
+\node[font=\footnotesize,anchor=west] at (3.25,1) {$\eps_c(D)$ of the Letter};
+\draw[black!50,line width=.3pt] (3.24,1)--(2.53,1);
+
+\end{tikzpicture}
+\caption{Schematic phase diagram in~$D \geq 3$, not to scale. F: magnetized. S: magnetized with inequivalent sublattices. N: staggered nematic without magnetization. P: disordered. Exact: no vortices for~$\eps \leq \pi/2$. Numerical: the line for~$\beta \geq 0$ (from~\cite{letter}), the existence of N, and the line~$\beta_I$ (dashed), below which the magnetized phase is S. Conjectured: both edges of N approach~$\pi/2$ as~$1/|\beta|$. Not determined: how the lines meet near~$\beta = 0$ (dotted), the extent of P, where the line~$\beta_I$ meets N, and whether the magnetized phase to the right of N is S throughout.}
+\label{fig:diagram}
+\end{figure}
+
+Several comments are in order:
+\begin{itemize}
+\item For~$\eps \leq \pi/2$ there are no vortices, and the angles lift to real heights. In~$D \geq 3$ heights are expected to have bounded fluctuations, which gives~$m \neq 0$ at every~$\beta$. This is heuristic for~$\beta < 0$: the theorems we are aware of concern uniform integer heights at large~$D$ and real heights at~$\beta = 0$, and they do not cover the potential at~$\beta < 0$, which is not convex. A possible instability towards a spiral was looked for in~$D = 3$ up to~$B = 8$ and~$L = 8$ and not found. \amey{References (Peled; Sellke; Magazinov--Peled) were recalled by the agents and not checked.}
+\item The transition between~(F) and~(S) is a true transition, since~$A$ is odd under translation by one site, which is a symmetry. In~$D = 3$ it was located at~$\beta_I \approx -4.5, -1.2, -0.75$ for~$\eps = 0.6, 1.2, \pi/2$, i.e.~at~$|\beta_I|\eps^2 \approx 1.6, 1.7, 1.8$, by two members of the council with different updates, in boxes with~$L \leq 8$. It appears continuous.
+\item Phase~(N) is not confined to large~$B$. Simulations with small-step updates found~$Q_s \neq 0$ with~$m = 0$ at~$\beta = -0.5$,~$\eps = 2.1$ and at~$\beta = -0.25$,~$\eps = 2.45$ in~$D = 3$, and no such order at~$\beta = 0$. These runs may suffer from slow dynamics and should be repeated with a better update.
+\item A simulation that monitors only~$m$, or the ratio~$\av{|m|^4}/\av{|m|^2}^2$, sees the boundary between the magnetized phases and~(N) as a transition to a disordered phase. We believe that this is the line observed by Aleksey. \amey{To be confirmed with his data: which observable and which update were used, and the values of~$\beta$ at which each~$D$ reached~$\pi/2$.}
+\end{itemize}
+
+\section{Large~$D$}\label{sec:larged}
+
+In this section we take~$D \to \infty$. In~\cite{letter} the relevant variables for~$\beta \geq 0$ were~$x = D\beta$ and~$a = 2D(1 - \eps/\pi)$, and the disordered state of a tree with~$z = 2D$ neighbors was found to be unstable for~$x + a > 1$. For~$\beta < 0$ three things change.
+
+First, the magnetization need no longer be the first instability of the disordered state. The growth factor of a perturbation proportional to~$\cos(n\varphi)$ is~$(2D-1)\,v_n$ for equal and~$-(2D-1)\,v_n$ for opposite perturbations on the two sublattices, where~$v_n = \av{\cos(n\theta)}$ on one bond. As~$B \to \infty$ at fixed~$\eps$,
+\begin{equation}\label{eq:vn}
+    v_n = \cos(n\eps) + \frac{n \sin(n\eps)}{B \sin\eps} + \CO(B^{-2})~,
+\end{equation}
+so that harmonics with~$n\eps$ close to a multiple of~$\pi$ are unstable. Near~$\eps = \pi/2$ the leading one is the staggered mode with~$n = 2$, which is~$Q_s$. For~$\eps \leq \pi/2$ and~$\beta < 0$ the disordered state is unstable throughout. The linear criterion~$(2D-1)\,v_1 = 1$ would give a transition at~$\cos\eps = 1/(2D-1)$ for~$\beta = -\infty$, below~$\pi/2$, which is wrong, since it lies inside a region that is already unstable to~$Q_s$. The inequality~$|v_n| \leq v_1$ used in~\cite{letter} can be shown for~$\beta \geq 0$, where the weight of a bond decreases with~$|\theta|$, and it can fail for~$\beta < 0$.
+
+Second, near~$\eps = \pi/2$ the scaling variable is
+\begin{equation}\label{eq:u}
+    u = 2D\,B\,\Big(\eps - \frac{\pi}{2}\Big)~.
+\end{equation}
+The limits are taken in the following order: first large volume, then~$D \to \infty$ with~$b = 2DB$ and~$\eps$ fixed, and finally~$b \to \infty$ with~$u = b\delta$ fixed.
+The pressure per site is bounded above by that of the complete bipartite graph with~$2D + 2D$ sites and below by states with independent sites, and the two bounds agree as~$D \to \infty$. Evaluating them in the limit~\eqref{eq:u} gives two competing states, with pressures
+\begin{equation}\label{eq:P}
+    P_S = \frac{u}{2} + \log 2 - \frac{1}{2}~, \qquad P_N = \log(2u)~,
+\end{equation}
+up to a common constant. Here~$P_S$ is the state with one sublattice along one direction and the other split between two, and~$P_N$ the state with all four directions equally occupied and independent signs. They cross at~$u = 1$, with different slopes, so that a transition there is of first order, and~$P_N > P_S$ for~$1 < u < 3.51$. Before the second crossing, at~$u = 3$, the state~(N) becomes locally unstable to a polarization of one sublattice: the coefficient of the quadratic term in the polarization is~$u(u-3)/12$. For~$u > 3$ the state has~$m \neq 0$ and~$A \neq 0$, still with four occupied directions, and approaches~(S) as~$u \to \infty$. Thus
+\begin{equation}\label{eq:s12}
+    s_1 \simeq \frac{1}{2D}~, \qquad s_2 \simeq \frac{3}{2D}~, \qquad D \to \infty~.
+\end{equation}
+The variational problem and the instability at~$u = 3$ are controlled. That the states above are the global maxima was checked numerically and not proven, so that the two edges~\eqref{eq:s12} as equilibrium transitions are heuristic. The comparison with the simulations of the model~\eqref{eq:slimit} is shown in Table~\ref{tab:larged}. The upper edge agrees in every~$D$ and is smooth, as predicted. The lower edge is abrupt, as predicted, but lies below~$1/(2D-1)$, and the two sets of runs disagree on whether it approaches it as~$D$ grows.
+
+\begin{table}[t!]
+\centering
+\begin{tabular}{c|ccc|ccc}
+$D$ & $s_1$ (run 1) & $s_1$ (run 2) & $1/(2D-1)$ & $s_2$ (run 1) & $s_2$ (run 2) & $3/(2D-1)$ \\
+\hline
+$3$ & $0.12$ & $0.115$--$0.13$ & $0.20$ & $0.65$ & $0.60$--$0.65$ & $0.60$ \\
+$4$ & $0.09$--$0.11$ & $0.08$--$0.11$ & $0.14$ & $0.40$--$0.50$ & $0.45$--$0.55$ & $0.43$ \\
+$5$ & $\approx 0.09$ & $0.04$--$0.06$ & $0.11$ & $0.33$--$0.40$ & $0.3$--$0.4$ & $0.33$ \\
+$6$ & $0.05$--$0.09$ & $< 0.03$ & $0.09$ & $0.25$--$0.33$ & $0.2$--$0.3$ & $0.27$ \\
+\end{tabular}
+\caption{Edges of the window without magnetization, from two independent sets of short runs of~\eqref{eq:slimit} ($L \leq 10$ in~$D = 3$,~$L = 4$ or~$6$ in~$D \geq 4$), compared with the large-$D$ values~\eqref{eq:s12} written with~$2D - 1$ in place of~$2D$.}
+\label{tab:larged}
+\end{table}
+
+Third, the line~$\beta_I$ of section~\ref{sec:phases} can be estimated. As~$D \to \infty$ at fixed~$2DB$ and~$\eps < \pi/2$, the state with equivalent sublattices loses its local stability on a line, which for~$\eps \to 0$, taken afterwards, is
+\begin{equation}\label{eq:betaI}
+    2D\,|\beta_I|\,\eps^2 \to 8\lambda \simeq 6.83~, \qquad \lambda \int_{-1}^{1} e^{\lambda x^2}\,dx = e^{\lambda}~,
+\end{equation}
+so that~$\lambda \simeq 0.854$. That the transition is continuous and occurs on this line is supported by numerical scans only. In~$D = 3$ this gives~$|\beta_I|\eps^2 \simeq 1.1$, against the measured~$1.6$ to~$1.8$.
+
+Finally, in the corner near~$\eps = \pi$ the variables~$x$ and~$a$ remain the right ones. The disordered state of the tree is linearly stable for~$a < 1$ and~$|a + x| < 1$. For~$x < 0$ it was shown on the tree that a first-order transition precedes these lines in part of this region, so that they are limits of stability and not phase boundaries. The phase boundaries there are not determined.
+
+\section{Two dimensions}\label{sec:d2}
+
+In this section we set~$D = 2$. For~$\eps \leq \pi/2$ there are no vortices. We expect the heights to be rough and correlations to decay as a power~$r^{-\eta}$ at every~$\beta$, which is heuristic. At~$\beta = -\infty$ with uniform weights the heights are those of square ice, for which
+\begin{equation}\label{eq:eta}
+    \eta = 3\,(\eps/\pi)^2
+\end{equation}
+is known~\cite{cjs}. This was confirmed by a transfer matrix, which gave~$0.748$,~$0.749$,~$0.749$ at~$\eps = \pi/2$ for strips of width~$8, 10, 12$, against~$3/4$. With the true weights~\eqref{eq:W} a simulation gave a coefficient of about~$2.9$ in place of~$3$, without a reliable error. For~$\eps > \pi/2$ the staggered correlations decay more slowly than the uniform ones, with~$\eps$ replaced by~$\pi - \eps$ in~\eqref{eq:eta}.
+
+At~$\eps = \pi/2$ the exponent thus rises from~$\eta \simeq 0.20$ at~$\beta = 0$ to about~$0.73$ at~$\beta = -\infty$. Short runs gave~$\eta \simeq 0.20, 0.25, 0.29$ at~$\beta = 0, -0.5, -1$. In the standard theory, with a single fluctuating field, vortices destroy the power-law phase once~$\eta > 1/4$. If this applies, the line of transitions of~\cite{letter} reaches~$\eps = \pi/2$ at
+\begin{equation}\label{eq:betastar}
+    \beta_* \approx -0.6~,
+\end{equation}
+and for~$\beta < \beta_*$ the model is disordered for every~$\eps$ slightly above~$\pi/2$, while it is critical for~$\eps \leq \pi/2$. The boundary is then the line~$\eps = \pi/2$, and the transition across it is not of the Berezinskii--Kosterlitz--Thouless type. In~$D = 2$ the contact with~$\pi/2$ would therefore occur at finite~$\beta$, in contrast to~\eqref{eq:law}.
+
+Two caveats were raised in the review and are not resolved. First, at large~$B$ there are two fluctuating fields, the heights~$h$ and the deviations~$u$ of~\eqref{eq:W}, and a vortex carries a winding of both. In a Gaussian description its scaling dimension is
+\begin{equation}\label{eq:xv}
+    x_v(s) = \frac{4}{\pi}\,\big[K + G\,(s - c)^2\big]~,
+\end{equation}
+with constants estimated from small lattices as~$K \simeq 0.55$,~$G \simeq 4.3$,~$c \simeq 0.48$, so that~$x_v \simeq 1.98$ at~$s = 0$ with the unrounded constants. Vortices are relevant for~$x_v < 2$. The estimate is too close to~$2$ to decide. By~\eqref{eq:xv} a small density of vortices is irrelevant for~$s$ away from~$c$, where power-law order may return, dominated by staggered correlations for~$\eps > \pi/2$. At fixed finite~$B$ the weight of a vortex vanishes as~$\delta^3$ for~$\delta \to 0$, and where vortices are relevant the correlation length then grows as~$\delta^{-3/(2 - x_v)}$, which is enormous near~$x_v = 2$. Whether the boundary stays pinned at~$\pi/2$ for all~$\beta < \beta_*$ is therefore open. Second, close to marginality the correlation length is very large, and an apparent edge at~$s \approx 0.15$ seen for~$L = 12$ moved to smaller~$s$ with increasing~$L$ up to~$64$. Simulations of the sizes used here cannot decide the question.
+
+\section{Open questions and next steps}\label{sec:open}
+
+We end with what is not established, in order of importance.
+\begin{itemize}
+\item \emph{Is the window~(N) a phase in the limit of large boxes in~$D = 3$?} All evidence is from~$L \leq 10$. A finite-size study of~\eqref{eq:slimit}, for which an exact single-site update exists, would address the existence of the window and the order of its two edges. This is the first calculation we would do.
+\item \emph{The analytic calculation that would decide the main claim.} Both referees of this note asked for the same thing: the free energy of inserting a vortex at fixed finite~$B$ as~$\delta \to 0$, without exchanging limits. In~$D = 2$ this is the coefficient~$2x_v(B)$ of the logarithmic interaction of a vortex pair, including the winding of~$u$. In~$D \geq 3$ it is a bound on the weight of closed vortex lines that can be summed, together with the stability of the magnetization.
+\item \emph{Does~$s_1$ approach~$1/2D$?} The large-$D$ value~\eqref{eq:s12} and the simulations agree for~$s_2$ but not clearly for~$s_1$. The first correction in~$1/D$ to~\eqref{eq:P} should be computed.
+\item \emph{Where does~(N) end at moderate~$\beta$,} and how do the lines meet near~$\beta = 0$ and~$\eps_c(D)$? This is the region probed by the existing simulations.
+\item \emph{Two dimensions:} the value of~$\beta_*$, and whether the boundary is pinned at~$\pi/2$ beyond it. This requires the stiffness of the model~\eqref{eq:W} and the constants in~\eqref{eq:xv}.
+\item \emph{Proofs.} Order for~$\eps \leq \pi/2$ at~$\beta < 0$ in~$D \geq 3$, and flatness of the heights with weight~\eqref{eq:W}, rest on heuristics and small simulations.
+\item \emph{The observable.} For~$\beta < 0$ the magnetization alone is misleading. Any further simulation should record~$m_s$,~$A$ and~$Q_s$.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{letter} A.~Cherman and A.~P.~Gaikwad, ``Order at Infinite Temperature in a Constrained XY Magnet,'' draft (2026).
+\bibitem{cjs} J.~Cardy, J.~L.~Jacobsen and A.~D.~Sokal, ``Unusual corrections to scaling in the 3-state Potts antiferromagnet on a square lattice,'' J.\ Stat.\ Phys.\ \textbf{105}, 25 (2001), arXiv:cond-mat/0101197. \amey{Title and journal recalled; the agent checked Eqs.~(2.4)--(2.11) of the arXiv version for the normalization.}
+\end{thebibliography}
+
+\end{document}
